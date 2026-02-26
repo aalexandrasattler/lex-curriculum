@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Curriculum — Audrey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dim: #8B0A1F;
+    --black: #0D0D0D;
+    --off-white: #F5F2ED;
+    --warm-grey: #E8E4DC;
+    --mid-grey: #9A9590;
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --track-a: #C8102E;
+    --track-b: #1A3A5C;
+    --track-c: #2D6A4F;
+    --track-d: #7B2D8B;
+    --track-e: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 60px 60px 40px;
+    border-bottom: 1px solid #222;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,16,46,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .progress-ring-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-label {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .progress-label .big {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--gold);
+    display: block;
+  }
+
+  .progress-label .small {
+    font-size: 11px;
+    color: var(--mid-grey);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--mid-grey);
+    max-width: 560px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* TRACKS LEGEND */
+  .tracks-bar {
+    padding: 24px 60px;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .tracks-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-right: 8px;
+  }
+
+  .track-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid #333;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--off-white);
+  }
+
+  .track-pill:hover { border-color: #555; background: #111; }
+  .track-pill.active { border-color: transparent; }
+  .track-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .track-pill[data-track="property"].active { background: rgba(200,16,46,0.2); border-color: var(--track-a); color: #ff6b6b; }
+  .track-pill[data-track="investor"].active { background: rgba(26,58,92,0.3); border-color: var(--track-b); color: #7bb3d9; }
+  .track-pill[data-track="brand"].active { background: rgba(45,106,79,0.3); border-color: var(--track-c); color: #74c69d; }
+  .track-pill[data-track="legal"].active { background: rgba(123,45,139,0.3); border-color: var(--track-d); color: #c77ddb; }
+  .track-pill[data-track="storytelling"].active { background: rgba(201,168,76,0.2); border-color: var(--track-e); color: var(--gold); }
+
+  /* WEEK NAVIGATION */
+  .week-nav {
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .week-btn {
+    padding: 18px 32px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--mid-grey);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .week-btn:hover { color: var(--off-white); }
+  .week-btn.active { color: var(--off-white); border-bottom-color: var(--red); }
+
+  /* MAIN GRID */
+  .main {
+    padding: 40px 60px;
+  }
+
+  .week-section { display: none; }
+  .week-section.active { display: block; }
+
+  .week-header {
+    margin-bottom: 32px;
+  }
+
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .week-theme {
+    font-size: 13px;
+    color: var(--mid-grey);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* DAY GRID */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .day-card {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    transition: all 0.2s;
+  }
+
+  .day-card[data-track="property"]::before { background: var(--track-a); }
+  .day-card[data-track="investor"]::before { background: var(--track-b); }
+  .day-card[data-track="brand"]::before { background: var(--track-c); }
+  .day-card[data-track="legal"]::before { background: var(--track-d); }
+  .day-card[data-track="storytelling"]::before { background: var(--track-e); }
+
+  .day-card:hover { border-color: #333; background: #161616; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
+  .day-card.completed {
+    opacity: 0.6;
+    background: #0D0D0D;
+  }
+
+  .day-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 24px; height: 24px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .day-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--mid-grey);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .day-desc {
+    font-size: 13px;
+    color: var(--mid-grey);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .day-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .track-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  [data-track="property"] .track-badge { background: rgba(200,16,46,0.15); color: #ff6b6b; }
+  [data-track="investor"] .track-badge { background: rgba(26,58,92,0.3); color: #7bb3d9; }
+  [data-track="brand"] .track-badge { background: rgba(45,106,79,0.25); color: #74c69d; }
+  [data-track="legal"] .track-badge { background: rgba(123,45,139,0.25); color: #c77ddb; }
+  [data-track="storytelling"] .track-badge { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  .duration-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--mid-grey);
+  }
+
+  /* HYPERFOCUS indicator */
+  .hyperfocus-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  /* OUTPUT section */
+  .output-tag {
+    font-size: 11px;
+    color: #555;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .output-tag span { color: var(--gold); font-style: normal; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 32px;
+    padding: 24px 60px;
+    border-top: 1px solid #1a1a1a;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--off-white);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mid-grey);
+  }
+
+  /* Overall progress bar */
+  .progress-bar-container {
+    margin: 0 60px 32px;
+    background: #1a1a1a;
+    border-radius: 100px;
+    height: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 100;
+    backdrop-filter: blur(4px);
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open { display: flex; align-items: center; justify-content: center; }
+
+  .modal {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: #1e1e1e;
+    border: none;
+    color: var(--mid-grey);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: #333; color: white; }
+
+  .modal-day-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .modal-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 8px;
+    margin-top: 20px;
+  }
+
+  .modal-content {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #ccc;
+    font-weight: 300;
+  }
+
+  .modal-resources {
+    list-style: none;
+    margin-top: 4px;
+  }
+
+  .modal-resources li {
+    font-size: 13px;
+    color: #ccc;
+    padding: 6px 0;
+    border-bottom: 1px solid #1e1e1e;
+    font-weight: 300;
+  }
+
+  .modal-resources li::before {
+    content: '→ ';
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .modal-output {
+    background: #0D0D0D;
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    color: var(--gold);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn-complete {
+    flex: 1;
+    padding: 14px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .btn-complete:hover { background: #a50e25; }
+  .btn-complete.done { background: #222; color: var(--mid-grey); }
+
+  .btn-skip {
+    padding: 14px 20px;
+    background: transparent;
+    color: var(--mid-grey);
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-skip:hover { border-color: #555; color: var(--off-white); }
+
+  @media (max-width: 768px) {
+    .header, .tracks-bar, .week-nav, .main, .stats-bar, .progress-bar-container { padding-left: 24px; padding-right: 24px; }
+    .days-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="brand">basic. · property · stiftung</div>
+    <div class="progress-ring-container">
+      <div class="progress-label">
+        <span class="big" id="progress-pct">0%</span>
+        <span class="small">Complete</span>
+      </div>
+    </div>
+  </div>
+  <h1>30 Days to<br><em>Exceptional</em></h1>
+  <p class="subtitle">Built for your brain — hyperfocus sessions, rotating tracks, real outputs. Every day produces something you can use immediately.</p>
+</header>
+
+<div class="tracks-bar">
+  <span class="tracks-label">Tracks</span>
+  <button class="track-pill active" data-track="property" onclick="filterTrack('property', this)">
+    <span class="dot" style="background:var(--track-a)"></span> Property & Deals
+  </button>
+  <button class="track-pill active" data-track="investor" onclick="filterTrack('investor', this)">
+    <span class="dot" style="background:var(--track-b)"></span> Investor Comms
+  </button>
+  <button class="track-pill active" data-track="brand" onclick="filterTrack('brand', this)">
+    <span class="dot" style="background:var(--track-c)"></span> Brand & Business
+  </button>
+  <button class="track-pill active" data-track="legal" onclick="filterTrack('legal', this)">
+    <span class="dot" style="background:var(--track-d)"></span> Legal & Structure
+  </button>
+  <button class="track-pill active" data-track="storytelling" onclick="filterTrack('storytelling', this)">
+    <span class="dot" style="background:var(--track-e)"></span> Storytelling
+  </button>
+</div>
+
+<nav class="week-nav">
+  <button class="week-btn active" onclick="showWeek(1, this)">Week 1 — Foundation</button>
+  <button class="week-btn" onclick="showWeek(2, this)">Week 2 — Numbers</button>
+  <button class="week-btn" onclick="showWeek(3, this)">Week 3 — Pitch</button>
+  <button class="week-btn" onclick="showWeek(4, this)">Week 4 — Execute</button>
+</nav>
+
+<div class="progress-bar-container">
+  <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+</div>
+
+<main class="main">
+
+<!-- WEEK 1 -->
+<section class="week-section active" id="week-1">
+  <div class="week-header">
+    <div class="week-title">Week 1 — Foundation</div>
+    <div class="week-theme">Build the mental models. Understand the vocabulary. Stop feeling lost in conversations.</div>
+  </div>
+  <div class="days-grid" id="grid-week-1"></div>
+</section>
+
+<!-- WEEK 2 -->
+<section class="week-section" id="week-2">
+  <div class="week-header">
+    <div class="week-title">Week 2 — Numbers</div>
+    <div class="week-theme">Calculate confidently. Read financials. Never be surprised by a number again.</div>
+  </div>
+  <div class="days-grid" id="grid-week-2"></div>
+</section>
+
+<!-- WEEK 3 -->
+<section class="week-section" id="week-3">
+  <div class="week-header">
+    <div class="week-title">Week 3 — Pitch</div>
+    <div class="week-theme">Tell the story. Build the deck. Own the room.</div>
+  </div>
+  <div class="days-grid" id="grid-week-3"></div>
+</section>
+
+<!-- WEEK 4 -->
+<section class="week-section" id="week-4">
+  <div class="week-header">
+    <div class="week-title">Week 4 — Execute</div>
+    <div class="week-theme">Systems, structures, and the tools to run everything at once.</div>
+  </div>
+  <div class="days-grid" id="grid-week-4"></div>
+</section>
+
+</main>
+
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-value" id="stat-completed">0</span>
+    <span class="stat-label">Days Complete</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value" id="stat-streak">0</span>
+    <span class="stat-label">Day Streak</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">30</span>
+    <span class="stat-label">Total Days</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">5</span>
+    <span class="stat-label">Tracks</span>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-day-num" id="modal-day-num"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-section-label">What you'll learn</div>
+    <div class="modal-content" id="modal-learn"></div>
+    <div class="modal-section-label">How to study it (ADHD-friendly)</div>
+    <div class="modal-content" id="modal-how"></div>
+    <div class="modal-section-label">Resources</div>
+    <ul class="modal-resources" id="modal-resources"></ul>
+    <div class="modal-section-label">Today's output</div>
+    <div class="modal-output" id="modal-output"></div>
+    <div class="modal-actions">
+      <button class="btn-complete" id="modal-complete-btn" onclick="toggleComplete()">Mark as Complete</button>
+      <button class="btn-skip" onclick="closeModalBtn()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  // WEEK 1
+  {
+    day: 1, week: 1, track: "property", hyperfocus: false,
+    title: "The Language of Property Deals",
+    desc: "Learn the 15 terms every property investor uses. Speak the language from day one.",
+    duration: "45 min",
+    learn: "ROI, yield, LTV, equity, gross vs net profit, capital stack, due diligence, Grundschuld, Auflassung, Notarkosten, Maklerprovision, Leerstand, Instandhaltungsrücklage, WEG, and Baulast. These are the words you'll hear in every deal conversation.",
+    how: "Write each term on a card (physical or Notion). Write the definition in YOUR OWN words on the back. Test yourself. Don't move on until you can say each one aloud without looking.",
+    resources: ["Immobilienscout24 Glossar (free, German)", "YouTube: 'Fix and Flip erklärt' — any German channel", "Ask me to quiz you on any term at any time"],
+    output: "Your personal property glossary — 15 terms, your own definitions. Keep this open in every investor conversation."
+  },
+  {
+    day: 2, week: 1, track: "investor", hyperfocus: false,
+    title: "How Investors Actually Think",
+    desc: "Understand what an investor is really asking when they sit across from you.",
+    duration: "45 min",
+    learn: "Investors ask 4 questions in every meeting: (1) Will I get my money back? (2) What's the return? (3) What's the downside? (4) Why you? Learn to answer all four before they're asked.",
+    how: "Watch 2 YouTube videos of real investor Q&A sessions — Dragon's Den DE or Höhle der Löwen. Don't watch for the pitches. Watch for the questions investors ask and WHY they ask them.",
+    resources: ["Die Höhle der Löwen — any episode, focus on investor questions", "YouTube: 'What investors look for' (English, plenty of options)", "Book: The Intelligent Investor — Ch. 1 only for now"],
+    output: "Write your own answers to the 4 investor questions for the Holstenring deal. One paragraph each."
+  },
+  {
+    day: 3, week: 1, track: "brand", hyperfocus: true,
+    title: "What Makes a Brand Defensible",
+    desc: "The difference between a brand and a logo. Why BASIC is bigger than clothing.",
+    duration: "60–90 min (hyperfocus session)",
+    learn: "Brand architecture: what a brand promise is, what positioning means, what a moat is. Why Patagonia, Veja and Eileen Fisher succeeded where most ethical brands failed. Hint: it wasn't the ethics — it was the story.",
+    how: "This is a hyperfocus day. Go deep. Pull up Patagonia's 'Don't Buy This Jacket' campaign. Pull up Veja's origin story. Read both fully. Then write: what do they have that most ethical brands don't?",
+    resources: ["Patagonia: 'Don't Buy This Jacket' — original NYT ad (findable online)", "Veja brand story — veja-store.com/en/our-story", "YouTube: How Veja built a €200M brand without advertising"],
+    output: "One paragraph: BASIC's brand positioning statement. 'For [who], BASIC is the [what] that [why different].'"
+  },
+  {
+    day: 4, week: 1, track: "legal", hyperfocus: false,
+    title: "GmbH Basics — What You Need to Know",
+    desc: "How a GmbH works, what it protects you from, and what it costs to set one up.",
+    duration: "45 min",
+    learn: "Minimum capital (€25,000), Haftungsbeschränkung (liability protection), Gesellschaftervertrag, Geschäftsführer responsibilities, UG vs GmbH, and what a Handelsregistereintrag means for you practically.",
+    how: "Read one clear explainer (IHK Hamburg has a free guide). Write a one-page cheat sheet with the key facts. Focus on what affects YOU directly, not on becoming a lawyer.",
+    resources: ["IHK Hamburg: GmbH gründen (free guide, ihk-hamburg.de)", "Gründerszene Lexikon: GmbH", "YouTube: GmbH oder UG — was ist besser?"],
+    output: "One-page cheat sheet: GmbH vs UG — pros, cons, costs, timeline. Keep this for when you register."
+  },
+  {
+    day: 5, week: 1, track: "storytelling", hyperfocus: true,
+    title: "Your Founding Story — The Phoenix",
+    desc: "Turn your life into a narrative arc that investors, partners and press will remember.",
+    duration: "60–90 min (hyperfocus session)",
+    learn: "Every great founder has a story that explains WHY they specifically are the right person to build this. Yours is extraordinary. The fire, the phoenix, the 12 years at filia, Africa, the children. Learn the structure: Inciting Incident → Transformation → Mission → Now.",
+    how: "This is writing day. No research. Just write. Draft your founding story in 3 versions: 30 seconds (elevator), 2 minutes (meeting intro), 5 minutes (keynote opening). Don't edit as you write. Just let it out first.",
+    resources: ["Watch: Brené Brown TED Talk — 'The Power of Vulnerability' (for story structure)", "Read: Simon Sinek 'Start With Why' — Chapter 1 only", "Your own story — you already have everything you need"],
+    output: "Your 3 founding story drafts. These will go into every pitch, every bio, every press interview."
+  },
+  {
+    day: 6, week: 1, track: "property", hyperfocus: false,
+    title: "The Anatomy of a Deal Brief",
+    desc: "What goes in a deal brief, what order it goes in, and why each section exists.",
+    duration: "45 min",
+    learn: "Cover / KPIs / Property overview / Financial structure / Team / Next steps. Why this order? Because it mirrors how an investor processes trust: first the numbers, then the asset, then the people, then the ask.",
+    how: "Open your existing Holstenring brief. Read it critically — not as the creator but as an investor seeing it for the first time. What questions arise? What's missing? What would you want to know?",
+    resources: ["Your own Holstenring deal brief", "Google: 'Real estate investment brief template' — look at 3 examples", "Ask me to critique any section of your brief"],
+    output: "A list of 5 improvements to your existing brief. We can implement them together."
+  },
+  {
+    day: 7, week: 1, track: "brand", hyperfocus: false,
+    title: "Rest + Reflection Day",
+    desc: "Review the week. Connect the dots. Let it settle.",
+    duration: "30 min",
+    learn: "ADHD brains consolidate learning during rest, not during study. Today is about reviewing what you've done, not adding new information. Reflection IS the work.",
+    how: "Re-read your outputs from Days 1–6. Write 3 sentences: What surprised me? What clicked? What do I want to go deeper on next week?",
+    resources: ["Your own outputs from the week", "A walk, a coffee, or anything that lets your mind wander"],
+    output: "Week 1 reflection note — 3 sentences minimum. This becomes your learning journal."
+  },
+
+  // WEEK 2
+  {
+    day: 8, week: 2, track: "property", hyperfocus: false,
+    title: "Calculate a Deal from Scratch",
+    desc: "Build the Holstenring numbers yourself. No spreadsheet — just pen and logic.",
+    duration: "60 min",
+    learn: "Purchase price + Nebenkosten (Grunderwerbsteuer 5.5% Hamburg, Notar ~1.5%, Makler ~3.57%) + renovation = total cost. Sale price minus total cost = gross profit. Gross profit ÷ total cost = ROI. Do this for Holstenring until you can do it in your head.",
+    how: "Start with a blank piece of paper. Write the formula first. Then fill in the Holstenring numbers. Check against the brief. If they don't match — find out why. That process IS the learning.",
+    resources: ["Your Holstenring deal brief", "Calculator", "Grunderwerbsteuer Hamburg: currently 5.5% (verify current rate)"],
+    output: "Handwritten deal calculation for Holstenring. Keep this — you'll use it to explain the deal verbally."
+  },
+  {
+    day: 9, week: 2, track: "investor", hyperfocus: false,
+    title: "Yield, Return & the 5% Explained",
+    desc: "Why 5% for 6 months is attractive. How to explain it vs savings accounts, bonds, and equities.",
+    duration: "45 min",
+    learn: "German savings account rate right now: ~2-3% p.a. 10-year Bundesanleihe: ~2.5%. S&P 500 average: ~10% p.a. but with volatility. Your deal: 5% in 6 months = 10% p.a. equivalent, with hard asset security. This is your competitive positioning.",
+    how: "Write a comparison table. Row 1: savings. Row 2: bonds. Row 3: stock market. Row 4: your deal. Columns: return, risk level, liquidity, security. This becomes your verbal pitch tool.",
+    resources: ["Bundesbank.de — current interest rates (free)", "Google: 'Festgeld Zinsen Deutschland 2025'", "Your deal brief — investor returns section"],
+    output: "The comparison table. You'll use this in every investor conversation."
+  },
+  {
+    day: 10, week: 2, track: "brand", hyperfocus: true,
+    title: "Unit Economics for BASIC",
+    desc: "What does one BASIC item actually cost to make, ship, and sell?",
+    duration: "60–90 min (hyperfocus session)",
+    learn: "Cost of goods sold (COGS), gross margin, contribution margin, break-even point. For a fashion brand: material cost + production + shipping + packaging + platform fee = COGS. Sale price minus COGS = gross margin. You need 60%+ gross margin for a sustainable fashion brand.",
+    how: "Pick one product you want BASIC to launch with. Research the full cost chain. Alibaba for materials, Faire for production benchmarks, Shopify fee calculator for platform. Build the numbers for that one product.",
+    resources: ["Faire.com — wholesale pricing benchmarks", "Shopify margin calculator (free tool)", "YouTube: 'Fashion brand unit economics explained'"],
+    output: "Unit economics for your first BASIC product. One product, full cost breakdown, target price, gross margin."
+  },
+  {
+    day: 11, week: 2, track: "legal", hyperfocus: false,
+    title: "What a Stiftung Actually Requires",
+    desc: "The legal architecture of a German Stiftung — what it takes, what it costs, what it enables.",
+    duration: "45 min",
+    learn: "Minimum endowment (typically €50,000–100,000), Satzung requirements, Stiftungszweck (purpose), Stiftungsaufsicht (oversight), tax-exempt status (gemeinnützig), and how a Stiftung can be linked to a commercial GmbH.",
+    how: "Read the Bundesverband Deutscher Stiftungen beginner guide (free online). Take notes only on what is directly relevant to your situation. Don't get lost in edge cases.",
+    resources: ["Bundesverband Deutscher Stiftungen: stiftungen.org", "YouTube: 'Stiftung gründen Deutschland'", "Ilse — she is your best resource on this, save your questions for her"],
+    output: "Your Stiftung question list — 10 specific questions to ask Ilse when you meet."
+  },
+  {
+    day: 12, week: 2, track: "storytelling", hyperfocus: false,
+    title: "Write the BASIC Manifesto",
+    desc: "The document that explains what BASIC stands for, who it's for, and why it exists.",
+    duration: "60 min",
+    learn: "A manifesto is not a mission statement. A mission statement is corporate. A manifesto is a declaration. It uses 'we believe' and 'we refuse' language. It makes enemies as well as allies. The best ones are uncomfortable to read because they demand a choice.",
+    how: "Structure: 1) What we believe about clothing. 2) What we refuse to accept. 3) Who we are. 4) What we're building. 5) The call to action. Write in first person plural. Short sentences. No corporate language.",
+    resources: ["Read: Patagonia Environmental & Social Initiatives report (tone, not content)", "Read: Nike's original 'Just Do It' manifesto history", "Your Day 5 founding story — pull from this"],
+    output: "First draft of the BASIC manifesto. Raw is fine. We can refine it together."
+  },
+  {
+    day: 13, week: 2, track: "property", hyperfocus: false,
+    title: "The Verbal Pitch — Walk Me Through the Numbers",
+    desc: "Practice explaining the Holstenring deal out loud, in under 3 minutes.",
+    duration: "45 min",
+    learn: "Investors don't want to read your brief in the meeting. They want you to walk them through it. The structure: what is it → what does it cost → what does it return → why are you the one doing it → what do you need from them.",
+    how: "Record yourself on your phone explaining the deal. Listen back. Where do you hesitate? Where do you use filler words? Do it again. And again. Until it feels like you're telling a story, not reciting a script.",
+    resources: ["Your Holstenring brief", "Your phone voice recorder", "Your Day 8 handwritten calculation"],
+    output: "A voice note you're proud of. 3 minutes max. Keep it — this is your practice baseline."
+  },
+  {
+    day: 14, week: 2, track: "investor", hyperfocus: false,
+    title: "Rest + Numbers Review",
+    desc: "Consolidate the week. Test yourself on the numbers without looking.",
+    duration: "30 min",
+    learn: "Can you say out loud: total investment, gross profit, ROI, investor return, how the Grundschuld works, and why 5% is competitive? Without notes?",
+    how: "Sit somewhere quiet. No phone, no brief. Say the Holstenring deal numbers out loud. All of them. From memory. If you can't — note exactly which number you couldn't recall. That's what to review.",
+    resources: ["Your memory", "Your Week 1 glossary", "Your Day 8 and 9 outputs"],
+    output: "Week 2 reflection: which numbers are solid, which need more repetition."
+  },
+
+  // WEEK 3
+  {
+    day: 15, week: 3, track: "storytelling", hyperfocus: true,
+    title: "Build Your Investor Pitch Deck",
+    desc: "10 slides. Dark background. Gold accents. Your story and their return.",
+    duration: "90 min (hyperfocus session)",
+    learn: "The 10 slides every property pitch deck needs: Title / Problem (why this market) / The Deal / The Numbers / The Team / The Ask / Security & Structure / Timeline / Track Record / Next Steps. Less is more. One idea per slide.",
+    how: "Open Canva or PowerPoint. Use your BASIC brand colours (dark, red, gold). Start with the structure — titles only. Then fill in one slide at a time. Use your brief as the source material.",
+    resources: ["Canva (free) — use a dark minimal template as base", "Your Holstenring deal brief", "Your Day 5 founding story for the Team slide"],
+    output: "A 10-slide pitch deck for Holstenring. Not perfect — done. We can refine together."
+  },
+  {
+    day: 16, week: 3, track: "property", hyperfocus: false,
+    title: "Due Diligence — What to Check Before Buying",
+    desc: "What questions to ask before committing to any property deal.",
+    duration: "45 min",
+    learn: "Title search (Grundbuch), encumbrances (Belastungen), building permits, WEG meeting minutes, service charge arrears, structural surveys, energy certificate (Energieausweis), and planning restrictions.",
+    how: "Create a due diligence checklist. For each item: what is it, why does it matter, where do you get it. Then go through the Holstenring deal and check which items you've verified and which you haven't.",
+    resources: ["Your Holstenring deal documentation", "Google: 'Immobilien Due Diligence Checkliste'", "Ask Moritz which items he's already covered"],
+    output: "Your personal due diligence checklist — reusable for every future deal."
+  },
+  {
+    day: 17, week: 3, track: "brand", hyperfocus: false,
+    title: "BASIC Brand Architecture",
+    desc: "Logo system, colours, typography, tone of voice — document it so anyone can use it.",
+    duration: "60 min",
+    learn: "A brand guide is not just aesthetics. It's the rules that make BASIC consistent whether it's on a tag, an Instagram post, or a pitch to a retailer. Primary logo, icon, monogram. Colour codes. Two fonts maximum. Tone of voice: 3 words that describe how BASIC sounds.",
+    how: "You already have the logo system (full wordmark, icon, monogram b.). Today you document it. Create a simple one-page brand guide. Don't overthink it — this is a living document.",
+    resources: ["Your existing logo files", "Canva Brand Kit (free)", "Look at Veja, Patagonia, and Arket brand guidelines for reference"],
+    output: "One-page BASIC brand guide. Colours, fonts, logo usage, tone of voice. Send to anyone collaborating with you."
+  },
+  {
+    day: 18, week: 3, track: "legal", hyperfocus: false,
+    title: "Trademark Your Brand Name",
+    desc: "How to protect BASIC as a trademark in Germany and the EU.",
+    duration: "45 min",
+    learn: "DPMA (German Patent and Trademark Office) vs EUIPO (EU-wide). Class 25 (clothing), Class 35 (retail), Class 36 (financial — for the Stiftung connection). Cost: ~€290 per class at DPMA. How to search if 'basic' is already registered in your category.",
+    how: "Go to dpma.de and do a free search for 'basic' in Class 25. See what's already registered. Note the difference between a word mark and a figurative mark. Your phoenix logo is a figurative mark — that's protectable even if 'basic' alone isn't.",
+    resources: ["dpma.de — free trademark search", "euipo.europa.eu — EU-wide search", "YouTube: 'Marke anmelden Deutschland' — 10 min explainer"],
+    output: "Trademark search results for BASIC + your registration plan (word mark, figurative mark, which classes)."
+  },
+  {
+    day: 19, week: 3, track: "investor", hyperfocus: true,
+    title: "Handle Objections — The 7 Things They'll Say",
+    desc: "Every investor objection you'll face, and exactly how to respond.",
+    duration: "60–90 min (hyperfocus session)",
+    learn: "The 7 most common objections: (1) What if the property doesn't sell? (2) What if the renovation goes over budget? (3) Why should I trust you — you're new to this? (4) Why not a bank? (5) What's your track record? (6) Is 5% enough for the risk? (7) What happens if you default?",
+    how: "For each objection: write the fear behind it (not the question itself). Then write a factual response. Then practice saying it out loud. The goal is not to deflect — it's to address the fear directly and with confidence.",
+    resources: ["Your deal brief — facts to support your responses", "Day 2 output — the investor psychology notes", "Ask me to role-play an investor conversation with you"],
+    output: "Your objection handling document — 7 objections, 7 responses. Memorise these."
+  },
+  {
+    day: 20, week: 3, track: "storytelling", hyperfocus: false,
+    title: "Write a One-Pager for Each Venture",
+    desc: "One page. One venture. Everything an intelligent person needs to understand it.",
+    duration: "60 min",
+    learn: "A one-pager is not a summary of your brief. It's a standalone document that answers: what is this, why does it exist, who's behind it, what are the numbers, what happens next. It fits on one A4 page. No exceptions.",
+    how: "Write one for Holstenring/property JV. Write one for BASIC. Write one for the Stiftung vision. Three separate documents. Each completely standalone.",
+    resources: ["Your existing briefs and manifesto", "Y Combinator one-pager examples (Google: 'YC one pager examples')", "Your founding story from Day 5"],
+    output: "Three one-pagers. These replace lengthy explanations in introductory conversations."
+  },
+  {
+    day: 21, week: 3, track: "brand", hyperfocus: false,
+    title: "Rest + Connect the Vision",
+    desc: "How do all three ventures connect? Write it as one coherent narrative.",
+    duration: "30 min",
+    learn: "Property JV generates capital → BASIC generates revenue and brand → Stiftung receives from both and creates impact → impact feeds back into BASIC's story → story attracts more investors. This is a flywheel, not three separate projects.",
+    how: "Draw it. Literally draw the flywheel on paper. Then write one paragraph explaining how they connect. This is your answer to 'so what exactly are you building?'",
+    resources: ["Your own outputs from the past 3 weeks", "Nothing else needed"],
+    output: "The flywheel diagram and one connecting paragraph. This becomes your elevator pitch for the whole vision."
+  },
+
+  // WEEK 4
+  {
+    day: 22, week: 4, track: "property", hyperfocus: false,
+    title: "Build Your Deal Tracker",
+    desc: "A simple system to track every deal from sourcing to sale.",
+    duration: "45 min",
+    learn: "What to track: property address, asking price, your offer, purchase price, renovation budget, actual renovation cost, sale price, gross profit, net profit, timeline, investor name, investor amount, repayment date.",
+    how: "Build this in Notion or a simple spreadsheet. Two rows: Holstenring (current deal) and one blank row (next deal). The blank row is motivational — it means you're already thinking about what comes next.",
+    resources: ["Notion (free)", "Google Sheets (free)", "Your Holstenring brief for the current deal data"],
+    output: "Your deal tracker — live, with Holstenring populated."
+  },
+  {
+    day: 23, week: 4, track: "investor", hyperfocus: false,
+    title: "Investor Relationship Management",
+    desc: "How to manage your investor pipeline like a professional.",
+    duration: "45 min",
+    learn: "A simple CRM for investors: Name, contact, relationship warmth (cold/warm/hot), amount they might invest, last contact date, next action. Most deals fail because of poor follow-up, not poor deals.",
+    how: "Build a simple investor tracker in Notion. Add every person you've spoken to or plan to speak to. Start with Ilse, your godmother. Rate each contact's warmth. Set a next-action date for each.",
+    resources: ["Notion (free)", "Your existing contact list", "Day 2 output — what investors care about"],
+    output: "Your investor CRM — at least 10 contacts populated with warmth rating and next action."
+  },
+  {
+    day: 24, week: 4, track: "brand", hyperfocus: true,
+    title: "BASIC Go-to-Market — First 90 Days",
+    desc: "What does BASIC actually do in the first 3 months? Be specific.",
+    duration: "90 min (hyperfocus session)",
+    learn: "A go-to-market plan answers: who is the first customer, how do we reach them, what is the first product, what does success look like in 90 days? For BASIC: community-first or product-first? Pre-order model or inventory? Instagram or Substack?",
+    how: "This is a strategy day. No right answer — but you need A answer. Write your 90-day plan: Month 1 (build), Month 2 (launch), Month 3 (learn). One paragraph per month. Be specific about actions, not just goals.",
+    resources: ["Veja's origin story — how they launched", "Case study: how Pangaia launched their first drop", "Your BASIC manifesto from Day 12"],
+    output: "BASIC 90-day go-to-market plan. One page. Three months. Specific actions."
+  },
+  {
+    day: 25, week: 4, track: "legal", hyperfocus: false,
+    title: "Contracts — What to Look For",
+    desc: "Read a contract without a lawyer holding your hand.",
+    duration: "45 min",
+    learn: "The 8 things to always check in any contract: parties identified correctly, payment terms, termination clause, liability cap, dispute resolution, governing law, force majeure, and representations & warranties. You don't need to understand every word — you need to find these 8 things.",
+    how: "Find a template loan agreement (Google: 'Darlehensvertrag Vorlage kostenlos'). Read it using the 8-item checklist. Highlight each section as you find it. Note anything you don't understand — those are your questions for the Notar.",
+    resources: ["Free template: Darlehensvertrag from smartlaw.de or formblitz.de", "Your 8-item checklist from today", "Always: your actual lawyer for your actual contracts"],
+    output: "Annotated loan agreement template with your 8 checklist items highlighted."
+  },
+  {
+    day: 26, week: 4, track: "storytelling", hyperfocus: false,
+    title: "Your LinkedIn & Bio — Updated",
+    desc: "How you present yourself online needs to match who you've become.",
+    duration: "45 min",
+    learn: "Your LinkedIn is often the first thing an investor checks after meeting you. It needs to tell the same story your pitch tells: entrepreneur, property, BASIC, PMP, filia. In that order of current relevance.",
+    how: "Rewrite your LinkedIn headline, About section, and current roles. Use your founding story (Day 5) as the source material for the About section. Keep it human — not a CV recitation.",
+    resources: ["Your Day 5 founding story", "Your Day 20 one-pagers", "LinkedIn (obviously)"],
+    output: "Updated LinkedIn profile. Screenshot it before and after — you'll want to see the difference."
+  },
+  {
+    day: 27, week: 4, track: "property", hyperfocus: false,
+    title: "Financial Modelling Basics",
+    desc: "Build a simple 3-scenario model for any property deal.",
+    duration: "60 min",
+    learn: "Three scenarios: Base case (as planned), Upside (sells for more / under budget), Downside (sale delayed by 3 months / renovation 20% over). For each: what's the profit? What's the investor still owed? This shows investors you've thought about risk.",
+    how: "Build this in a spreadsheet. Three columns (scenarios), rows for each variable. The downside scenario should still show investor repayment in full — that's the point of the Grundschuld.",
+    resources: ["Google Sheets", "Your Holstenring deal numbers", "Day 8 output — your handwritten calculation as base"],
+    output: "3-scenario financial model for Holstenring. Add this as an appendix to your deal brief."
+  },
+  {
+    day: 28, week: 4, track: "investor", hyperfocus: false,
+    title: "The Follow-Up System",
+    desc: "How to follow up with investors without being annoying or forgettable.",
+    duration: "30 min",
+    learn: "The 3-touch follow-up: Touch 1 (same day): brief email, thank them for the time, attach the brief. Touch 2 (Day 3–5): one new piece of information or update — not just 'following up.' Touch 3 (Day 10–14): a decision nudge, with a soft deadline if possible.",
+    how: "Write template emails for all 3 touches — using Holstenring as the context. Personalise the placeholders. Save them in a folder called 'Investor Follow-Up Templates.'",
+    resources: ["Your Holstenring brief (for attachment)", "Day 23 investor CRM — which contacts need follow-ups now?", "Your existing email to Ilse — use that tone as your benchmark"],
+    output: "3 follow-up email templates. Ready to personalise and send."
+  },
+  {
+    day: 29, week: 4, track: "brand", hyperfocus: false,
+    title: "BASIC x Stiftung — The Connection Document",
+    desc: "Write the document that explains how BASIC and the Stiftung are linked.",
+    duration: "45 min",
+    learn: "How commercial entities and foundations can be legally linked in Germany. The concept of a Spendenversprechen (charitable pledge) tied to revenue. How B Corp certification works if you want BASIC to be formally certified as an ethical brand.",
+    how: "Write a 1-page internal document: 'How BASIC and the Stiftung Work Together.' This is for your own clarity first — and for Ilse second. What % of revenue goes to the Stiftung? What does the Stiftung fund? Who governs it?",
+    resources: ["B Corp certification: bcorporation.net", "Bundesverband Deutscher Stiftungen for the legal link", "Your Day 21 flywheel diagram"],
+    output: "The BASIC x Stiftung connection document. Bring this to your meeting with Ilse."
+  },
+  {
+    day: 30, week: 4, track: "storytelling", hyperfocus: true,
+    title: "Day 30 — Your Founder Presentation",
+    desc: "Present everything you've built. 10 minutes. To yourself, a mentor, or a camera.",
+    duration: "90 min (hyperfocus session)",
+    learn: "You now have: a deal brief, a pitch deck, a manifesto, a brand guide, a Stiftung plan, a founder story, an investor CRM, financial models, and a go-to-market plan. Today you present it all as one coherent vision.",
+    how: "Structure: Who I am (2 min) → What I'm building and why (3 min) → The current deal (2 min) → The bigger vision (2 min) → What I need (1 min). Record it. Watch it back. You will be surprised by how far you've come.",
+    resources: ["Everything you've built in 30 days", "Your phone camera", "A trusted person to present to if possible"],
+    output: "Your 10-minute founder presentation — recorded. This is your baseline for every pitch from here."
+  }
+];
+
+let completedDays = [];
+let currentModalDay = null;
+let activeFilters = ['property', 'investor', 'brand', 'legal', 'storytelling'];
+const STORAGE_KEY = 'audrey-curriculum-progress';
+
+// Show save status
+function showSaveStatus(msg, color = '#74c69d') {
+  let el = document.getElementById('save-status');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'save-status';
+    el.style.cssText = `position:fixed;bottom:24px;right:24px;background:#111;border:1px solid #333;
+      border-radius:8px;padding:10px 18px;font-family:'DM Mono',monospace;font-size:12px;
+      z-index:999;transition:opacity 0.4s;`;
+    document.body.appendChild(el);
+  }
+  el.style.color = color;
+  el.style.opacity = '1';
+  el.textContent = msg;
+  setTimeout(() => { el.style.opacity = '0'; }, 2500);
+}
+
+async function loadProgress() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if (result && result.value) {
+      completedDays = JSON.parse(result.value);
+      showSaveStatus('✓ Progress loaded', '#74c69d');
+    }
+  } catch(e) {
+    // No saved progress yet — start fresh
+    completedDays = [];
+  }
+  renderDays();
+}
+
+async function saveProgress() {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(completedDays));
+    showSaveStatus('✓ Progress saved', '#74c69d');
+  } catch(e) {
+    showSaveStatus('⚠ Save failed', '#ff6b6b');
+  }
+}
+
+function renderDays() {
+  ['week-1','week-2','week-3','week-4'].forEach((wk, wi) => {
+    const grid = document.getElementById(`grid-${wk}`);
+    grid.innerHTML = '';
+    const weekDays = DAYS.filter(d => d.week === wi + 1);
+    weekDays.forEach(day => {
+      if (!activeFilters.includes(day.track)) return;
+      const completed = completedDays.includes(day.day);
+      const card = document.createElement('div');
+      card.className = `day-card${completed ? ' completed' : ''}`;
+      card.setAttribute('data-track', day.track);
+      card.setAttribute('data-day', day.day);
+      card.onclick = () => openModal(day.day);
+      card.innerHTML = `
+        <div class="day-number">Day ${day.day}</div>
+        ${day.hyperfocus ? '<div class="hyperfocus-tag">⚡ Hyperfocus Session</div>' : ''}
+        <div class="day-title">${day.title}</div>
+        <div class="day-desc">${day.desc}</div>
+        <div class="day-meta">
+          <span class="track-badge">${trackLabel(day.track)}</span>
+          <span class="duration-badge">${day.duration}</span>
+        </div>
+        <div class="output-tag">Output: <span>${day.output.substring(0, 60)}...</span></div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+  updateStats();
+}
+
+function trackLabel(t) {
+  return { property: 'Property', investor: 'Investor', brand: 'Brand', legal: 'Legal', storytelling: 'Storytelling' }[t];
+}
+
+function showWeek(n, btn) {
+  document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`week-${n}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+function filterTrack(track, btn) {
+  btn.classList.toggle('active');
+  if (activeFilters.includes(track)) {
+    activeFilters = activeFilters.filter(t => t !== track);
+  } else {
+    activeFilters.push(track);
+  }
+  renderDays();
+}
+
+function openModal(dayNum) {
+  const day = DAYS.find(d => d.day === dayNum);
+  currentModalDay = dayNum;
+  document.getElementById('modal-day-num').textContent = `Day ${day.day} · ${trackLabel(day.track)}${day.hyperfocus ? ' · ⚡ Hyperfocus' : ''}`;
+  document.getElementById('modal-title').textContent = day.title;
+  document.getElementById('modal-learn').textContent = day.learn;
+  document.getElementById('modal-how').textContent = day.how;
+  const resList = document.getElementById('modal-resources');
+  resList.innerHTML = day.resources.map(r => `<li>${r}</li>`).join('');
+  document.getElementById('modal-output').textContent = day.output;
+  const btn = document.getElementById('modal-complete-btn');
+  const isDone = completedDays.includes(dayNum);
+  btn.textContent = isDone ? 'Completed ✓' : 'Mark as Complete';
+  btn.className = `btn-complete${isDone ? ' done' : ''}`;
+  document.getElementById('modal').classList.add('open');
+}
+
+async function toggleComplete() {
+  if (!currentModalDay) return;
+  if (completedDays.includes(currentModalDay)) {
+    completedDays = completedDays.filter(d => d !== currentModalDay);
+  } else {
+    completedDays.push(currentModalDay);
+  }
+  const btn = document.getElementById('modal-complete-btn');
+  const isDone = completedDays.includes(currentModalDay);
+  btn.textContent = isDone ? 'Completed ✓' : 'Mark as Complete';
+  btn.className = `btn-complete${isDone ? ' done' : ''}`;
+  renderDays();
+  await saveProgress();
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function updateStats() {
+  const total = completedDays.length;
+  const pct = Math.round((total / 30) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('stat-completed').textContent = total;
+  // Simple streak calculation
+  let streak = 0;
+  for (let i = total; i >= 1; i--) {
+    if (completedDays.includes(i)) streak++;
+    else break;
+  }
+  document.getElementById('stat-streak').textContent = streak;
+}
+
+loadProgress();
+</script>
+</body>
+</html>
